@@ -1893,7 +1893,6 @@ F:	board/armadeus/
 F:	configs/armadeus*
 F:	package/abootimg/
 F:	package/gpm/
-F:	package/lbreakout2/
 F:	package/libcddb/
 F:	package/libmodbus/
 F:	package/ltris/

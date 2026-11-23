@@ -146,6 +146,13 @@ endif
 
 comment "Legacy options removed in 2027.02"
 
+config BR2_PACKAGE_LBREAKOUT2
+	bool "lbreakout2 has been removed"
+	select BR2_LEGACY
+	help
+	  lbreakout2 is no longer maintained upstream (last release in
+	  2015) and has been removed. Its successor is LBreakoutHD.
+
 config BR2_PACKAGE_MPD_LIBMMS
 	bool "MPD libmms plugin was removed"
 	select BR2_LEGACY
