@@ -1,0 +1,26 @@
+From e283a161dd843b6272ed61317237daeca37e7420 Mon Sep 17 00:00:00 2001
+From: bptato <nincsnevem662@gmail.com>
+Date: Fri, 27 Nov 2026 18:14:25 +0100
+Subject: [PATCH] quickjs: remove unused fenv.h include
+
+Upstream: https://git.sr.ht/~bptato/chawan/commit/ddd38c78285fdf87f4dfce693c5f8d0952071394
+Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+---
+ lib/quickjs/quickjs.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/lib/quickjs/quickjs.c b/lib/quickjs/quickjs.c
+index b3b8a543..23639c5d 100644
+--- a/lib/quickjs/quickjs.c
++++ b/lib/quickjs/quickjs.c
+@@ -30,7 +30,6 @@
+ #include <assert.h>
+ #include <sys/time.h>
+ #include <time.h>
+-#include <fenv.h>
+ #include <math.h>
+ #if defined(__APPLE__)
+ #include <malloc/malloc.h>
+-- 
+2.56.1
+
