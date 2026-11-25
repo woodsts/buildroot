@@ -23,7 +23,15 @@ $(eval $(host-generic-package))
 
 # Variables used by other packages
 
-ALCHEMY_MAKE = $(ALCHEMY_HOME)/scripts/alchemake
+# Alchemy copies the C library from the toolchain sysroot into its own
+# staging directory, and adds that directory to the linker search path.
+# With BR2_ROOTFS_MERGED_USR, sysroot/lib is sysroot/usr/lib, so this
+# also copies the glibc libc.so/libm.so linker scripts. ld then finds
+# them outside of the sysroot and doesn't prefix their absolute paths
+# (/lib64/libm.so.6) with it. The libc is provided by Buildroot anyway,
+# so tell Alchemy there is none to install. This has to be passed on the
+# command line, as Alchemy overrides the environment variable.
+ALCHEMY_MAKE = $(ALCHEMY_HOME)/scripts/alchemake TOOLCHAIN_LIBC=
 
 # TARGET_ARCH is set to 'xxx' to avoid Alchemy managing the architecture.
 # When Alchemy manages the architecture, it can add some flags to CFGLAGS and
