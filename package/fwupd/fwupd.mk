@@ -17,7 +17,10 @@ FWUPD_DEPENDENCIES = \
 	libjcat \
 	libusb \
 	libxmlb \
-	zlib
+	zlib \
+	$(TARGET_NLS_DEPENDENCIES)
+
+FWUPD_LDFLAGS = $(TARGET_LDFLAGS) $(TARGET_NLS_LIBS)
 
 FWUPD_CONF_OPTS = \
 	-Dstatic_analysis=false \
