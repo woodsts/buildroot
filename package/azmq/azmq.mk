@@ -15,6 +15,14 @@ AZMQ_LICENSE_FILES = LICENSE-BOOST_1_0
 AZMQ_INSTALL_STAGING = YES
 AZMQ_INSTALL_TARGET = NO
 
-AZMQ_CONF_OPTS = -DAZMQ_BUILD_TESTS=OFF
+AZMQ_CONF_OPTS = \
+	-DAZMQ_BUILD_DOC=OFF \
+	-DAZMQ_BUILD_TESTS=OFF
+
+# In static-only builds, Boost is built with runtime-link=static, and
+# its CMake config files then reject the libraries unless this is set.
+ifeq ($(BR2_STATIC_LIBS),y)
+AZMQ_CONF_OPTS += -DBoost_USE_STATIC_RUNTIME=ON
+endif
 
 $(eval $(cmake-package))
