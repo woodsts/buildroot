@@ -1,0 +1,43 @@
+From d32da986b2bd08564703fbdb4fa586edd6bd052c Mon Sep 17 00:00:00 2001
+From: Yegor Yefremov <yegorslists@googlemail.com>
+Date: Tue, 1 Dec 2026 13:56:54 +0100
+Subject: [PATCH] build: don't override Boost_USE_STATIC_RUNTIME if already set
+
+With WITH_STATIC, Boost_USE_STATIC_RUNTIME is forced to OFF on
+non-MSVC platforms. If Boost was built with runtime-link=static, its
+CMake config files then reject all the libraries:
+
+  * libboost_filesystem.a (static runtime, Boost_USE_STATIC_RUNTIME not ON)
+
+Only set the default if the user didn't pass Boost_USE_STATIC_RUNTIME.
+
+Upstream: N/A, upstream doesn't accept LLM/AI-generated code
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+---
+ build/CMakeLists.txt | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/build/CMakeLists.txt b/build/CMakeLists.txt
+index bee7731..2fe7ef5 100644
+--- a/build/CMakeLists.txt
++++ b/build/CMakeLists.txt
+@@ -242,10 +242,12 @@ if(WITH_STATIC)
+   endif()
+ 
+   set(Boost_USE_STATIC_LIBS ON)
+-  if(MSVC)
+-    set(Boost_USE_STATIC_RUNTIME ON)
+-  else()
+-    set(Boost_USE_STATIC_RUNTIME OFF)
++  if(NOT DEFINED Boost_USE_STATIC_RUNTIME)
++    if(MSVC)
++      set(Boost_USE_STATIC_RUNTIME ON)
++    else()
++      set(Boost_USE_STATIC_RUNTIME OFF)
++    endif()
+   endif()
+ 
+   if(MSVC)
+-- 
+2.34.1
+

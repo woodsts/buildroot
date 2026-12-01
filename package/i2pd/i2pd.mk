@@ -22,7 +22,9 @@ I2PD_CONF_OPTS += \
 endif
 
 ifeq ($(BR2_STATIC_LIBS),y)
-I2PD_CONF_OPTS += -DWITH_STATIC=ON
+# Boost is built with runtime-link=static in static-only builds, and
+# its CMake config files then reject the libraries unless this is set.
+I2PD_CONF_OPTS += -DWITH_STATIC=ON -DBoost_USE_STATIC_RUNTIME=ON
 else
 I2PD_CONF_OPTS += -DWITH_STATIC=OFF
 endif
