@@ -1,0 +1,107 @@
+From 28b3ff931598823f6af3413333335300d914f1bf Mon Sep 17 00:00:00 2001
+From: kpatch <konpatsourakis@gmail.com>
+Date: Sat, 5 Aug 2023 16:10:36 +0300
+Subject: [PATCH] fixed cstdint issue in msys2/mingw64 windows compilation
+
+Upstream: https://github.com/zynaddsubfx/zynaddsubfx/commit/806674849b276a560d2996f25ba0ddbfe50838ef
+[Yegor: FilterParams.h has no <stdint.h> include in 3.0.6, add <cstdint>
+ instead of replacing it]
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+---
+ src/Params/ADnoteParameters.h  | 1 +
+ src/Params/Controller.h        | 1 +
+ src/Params/EnvelopeParams.h    | 1 +
+ src/Params/FilterParams.h      | 1 +
+ src/Params/LFOParams.h         | 1 +
+ src/Params/PADnoteParameters.h | 2 +-
+ src/Params/SUBnoteParameters.h | 1 +
+ 7 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/Params/ADnoteParameters.h b/src/Params/ADnoteParameters.h
+index 5274299..f7ae4b6 100644
+--- a/src/Params/ADnoteParameters.h
++++ b/src/Params/ADnoteParameters.h
+@@ -16,6 +16,7 @@
+ 
+ #include "../globals.h"
+ #include "PresetsArray.h"
++#include <cstdint>
+ 
+ namespace zyn {
+ 
+diff --git a/src/Params/Controller.h b/src/Params/Controller.h
+index 5345ece..8a0f29c 100644
+--- a/src/Params/Controller.h
++++ b/src/Params/Controller.h
+@@ -17,6 +17,7 @@
+ 
+ #include <stdint.h>
+ #include "../globals.h"
++#include <cstdint>
+ 
+ namespace zyn {
+ 
+diff --git a/src/Params/EnvelopeParams.h b/src/Params/EnvelopeParams.h
+index 2aca26d..dfb13b1 100644
+--- a/src/Params/EnvelopeParams.h
++++ b/src/Params/EnvelopeParams.h
+@@ -17,6 +17,7 @@
+ #include "../globals.h"
+ #include "../Misc/XMLwrapper.h"
+ #include "Presets.h"
++#include <cstdint>
+ 
+ namespace zyn {
+ 
+diff --git a/src/Params/FilterParams.h b/src/Params/FilterParams.h
+index 5486f2c..75125d7 100644
+--- a/src/Params/FilterParams.h
++++ b/src/Params/FilterParams.h
+@@ -17,6 +17,7 @@
+ #include "../globals.h"
+ #include "../Misc/XMLwrapper.h"
+ #include "PresetsArray.h"
++#include <cstdint>
+ 
+ namespace zyn {
+ 
+diff --git a/src/Params/LFOParams.h b/src/Params/LFOParams.h
+index e5ce3f2..30d4de1 100644
+--- a/src/Params/LFOParams.h
++++ b/src/Params/LFOParams.h
+@@ -17,6 +17,7 @@
+ #include <Misc/Time.h>
+ #include <rtosc/ports.h>
+ #include "Presets.h"
++#include <cstdint>
+ 
+ #define LFO_SINE      0
+ #define LFO_TRIANGLE  1
+diff --git a/src/Params/PADnoteParameters.h b/src/Params/PADnoteParameters.h
+index 14c2eda..818a63a 100644
+--- a/src/Params/PADnoteParameters.h
++++ b/src/Params/PADnoteParameters.h
+@@ -19,7 +19,7 @@
+ #include "Presets.h"
+ #include <string>
+ #include <functional>
+-
++#include <cstdint>
+ namespace zyn {
+ 
+ /**
+diff --git a/src/Params/SUBnoteParameters.h b/src/Params/SUBnoteParameters.h
+index c40a08d..acf8b93 100644
+--- a/src/Params/SUBnoteParameters.h
++++ b/src/Params/SUBnoteParameters.h
+@@ -17,6 +17,7 @@
+ #include <stdint.h>
+ #include "../globals.h"
+ #include "Presets.h"
++#include <cstdint>
+ 
+ namespace zyn {
+ 
+-- 
+2.34.1
+
