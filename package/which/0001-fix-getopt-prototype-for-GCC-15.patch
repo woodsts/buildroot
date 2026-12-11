@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
+Date: Sun, 31 May 2026 22:39:06 +0530
+Subject: [PATCH] fix getopt prototype for GCC 15
+
+When building with GCC 15 and musl, the fallback declaration:
+
+    extern int getopt();
+
+conflicts with the getopt() prototype provided by system headers.
+GCC 15 defaults to C23, which removes support for K&R-style
+unprototyped function declarations, resulting in a build failure such
+as:
+
+    getopt.h:105:12: error: conflicting types for 'getopt'
+    unistd.h:127:5: note: previous declaration of 'getopt'
+
+Fix by providing the full prototype in the non-GNU fallback branch,
+matching the declaration provided by libc headers.
+
+Upstream: https://lists.gnu.org/archive/html/which-bugs/2026-05/msg00003.html
+Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+---
+ getopt.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/getopt.h b/getopt.h
+index f080053..081334f 100644
+--- a/getopt.h
++++ b/getopt.h
+@@ -102,7 +102,7 @@ struct option {
+    errors, only prototype getopt for the GNU C library.  */
+ extern int getopt(int argc, char *const *argv, const char *shortopts);
+ #else  /* not __GNU_LIBRARY__ */
+-extern int getopt();
++extern int getopt(int argc, char *const *argv, const char *shortopts);
+ #endif /* __GNU_LIBRARY__ */
+ extern int getopt_long(int argc, char *const *argv, const char *shortopts, const struct option *longopts, int *longind);
+ extern int getopt_long_only(int argc, char *const *argv, const char *shortopts, const struct option *longopts,
+-- 
+2.34.1
+
