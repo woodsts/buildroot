@@ -68,8 +68,9 @@ else
 LIBCUPSFILTERS_CONF_OPTS += --disable-dbus
 endif
 
-# Ghostscript and mutool are only used at runtime, through their
-# executables, as is Poppler's pdftoppm, always enabled.
+# The ghostscript, mutool and pdftoppm programs are only run on the
+# target, so they are not build dependencies. pdftoppm comes from
+# poppler, and there is no configure option to disable its use.
 ifeq ($(BR2_PACKAGE_GHOSTSCRIPT),y)
 LIBCUPSFILTERS_CONF_OPTS += --enable-ghostscript
 else
