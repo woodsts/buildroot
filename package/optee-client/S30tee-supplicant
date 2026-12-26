@@ -3,15 +3,19 @@
 DAEMON="tee-supplicant"
 PIDFILE="/var/run/$DAEMON.pid"
 
-DAEMON_ARGS="/dev/teepriv0"
+TEE_SUPPLICANT_ARGS="/dev/teepriv0"
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
 
 # tee-supplicant does not create a pidfile, so run it in the foreground
 # and use "--make-pidfile" to instruct start-stop-daemon to create one.
 start() {
 	printf 'Starting %s: ' "$DAEMON"
 	# shellcheck disable=SC2086 # we need the word splitting
-	start-stop-daemon -S -q -b -m -p "$PIDFILE" -x "/usr/sbin/$DAEMON" \
-		-- $DAEMON_ARGS
+	start-stop-daemon --start --background --make-pidfile \
+		--pidfile "$PIDFILE" --exec "/usr/sbin/$DAEMON" \
+		-- $TEE_SUPPLICANT_ARGS
 	status=$?
 	if [ "$status" -eq 0 ]; then
 		echo "OK"
@@ -23,7 +27,7 @@ start() {
 
 stop() {
 	printf 'Stopping %s: ' "$DAEMON"
-	start-stop-daemon -K -q -p "$PIDFILE" -x "/usr/sbin/$DAEMON"
+	start-stop-daemon --stop --pidfile "$PIDFILE" --exec "/usr/sbin/$DAEMON"
 	status=$?
 	if [ "$status" -eq 0 ]; then
 		echo "OK"
@@ -31,8 +35,8 @@ stop() {
 		echo "FAIL"
 		return "$status"
 	fi
-	while start-stop-daemon -K -t -q -p "$PIDFILE" \
-		-x "/usr/sbin/$DAEMON"; do
+	while start-stop-daemon --stop --test --quiet --pidfile "$PIDFILE" \
+		--exec "/usr/sbin/$DAEMON"; do
 		sleep 0.1
 	done
 	rm -f "$PIDFILE"
@@ -41,7 +45,6 @@ stop() {
 
 restart() {
 	stop
-	sleep 1
 	start
 }
 
@@ -49,8 +52,7 @@ case "$1" in
 	start|stop|restart)
 		"$1";;
 	reload)
-		# Restart, since there is no true "reload" feature (does not
-		# reconfigure/restart on SIGHUP, just closes all open files).
+		# Restart, since there is no true "reload" feature.
 		restart;;
 	*)
 		echo "Usage: $0 {start|stop|restart|reload}"
